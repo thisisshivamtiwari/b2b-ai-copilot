@@ -135,6 +135,7 @@ Service overhead without a model: p50 1.32 ms, p95 1.43 ms over 420 requests (PO
 uv sync
 uv run pytest -q
 uv run python -m copilot ci          # reruns retrieval + API attacks, replays model answers, checks the gate
+uv run python -m copilot demo        # the terminal walk-through used for the demo video (no model calls)
 uv run python -m copilot serve       # http://127.0.0.1:8077/docs (demo keys: copilot.api.demo_key(tenant, role))
 COPILOT_MODE=record uv run python -m copilot answers   # re-record model answers (needs the Claude Code CLI)
 ```

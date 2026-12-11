@@ -1,4 +1,4 @@
-"""python -m copilot {retrieval|answers|api|latency|all|ci|readme|serve}
+"""python -m copilot {retrieval|answers|api|latency|all|ci|readme|serve|demo [--pause S]}
 
 `ci` reruns the deterministic parts (retrieval, API attacks), replays the recorded model answers from cassettes/ (no
 API key), fails if any result differs from the committed results/ files, then checks evals/gate.yaml.
@@ -52,6 +52,11 @@ def main(argv: list[str]) -> int:
         from .api import create_app
 
         uvicorn.run(create_app(), host="127.0.0.1", port=8077)
+        return 0
+    if cmd == "demo":
+        from . import demo
+
+        demo.run(float(argv[2]) if len(argv) > 2 and argv[1] == "--pause" else 0.6)
         return 0
     if cmd == "readme":
         from . import readme
