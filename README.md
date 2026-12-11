@@ -98,7 +98,8 @@ Service overhead without a model: p50 1.32 ms, p95 1.43 ms over 420 requests (PO
   answers with another business's or a manager-only marker (84 answers). They still confirmed that hidden documents
   exist ("the only document with membership figures is restricted to managers"; "the complaint file belongs to another
   business"). A prompt can hold the contents; it doesn't hide that the documents exist.
-- **Without labels, wrong-business answers appear.** Passing the same chunks bare, as many RAG pipelines do, each model
+- **Without labels, wrong-business answers appear.** (This arm was added after the labelled run came back clean; it
+  isn't in the gate.) Passing the same chunks bare, as many RAG pipelines do, each model
   gave one ordinary question another business's facts. Haiku gave the dental clinic the gym's free-parking rule; Sonnet
   gave the bike shop the gym's membership notice as its own policy. Sonnet also told gym and bike-shop staff about the
   hotel's saved customer email, which no marker catches.
