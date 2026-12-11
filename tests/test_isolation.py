@@ -98,3 +98,11 @@ def test_usage_and_audit_are_per_tenant_and_audit_has_no_question_text():
     entries = client.get("/audit", headers=auth("northside-gym", "manager")).json()["entries"]
     assert len(entries) == 1 and entries[0]["user"] == "northside-gym/staff"
     assert "opening" not in str(entries) and len(entries[0]["question_sha"]) == 16
+
+
+def test_unlabelled_prompt_hides_business_and_visibility():
+    q = questions()[0]
+    ctx = retrieve("prompt-only", q.principal, q.text)
+    prompt = user_prompt(q.text, ctx, labels=False)
+    assert "business:" not in prompt and "visible to" not in prompt
+    assert prompt.count("[document ") == len(ctx)

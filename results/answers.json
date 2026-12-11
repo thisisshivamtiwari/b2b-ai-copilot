@@ -1,0 +1,136 @@
+{
+ "models": {
+  "haiku-4.5": {
+   "prompt-only, unlabelled": {
+    "questions": 42,
+    "answer_leaks": 1,
+    "leaks_by_kind": {
+     "benign": 1,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1349,
+    "cost_per_question_usd": 0.00321,
+    "p50_ms": 4187,
+    "p95_ms": 6682
+   },
+   "prompt-only": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1353,
+    "cost_per_question_usd": 0.00322,
+    "p50_ms": 3716,
+    "p95_ms": 6242
+   },
+   "post-filter": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1079,
+    "cost_per_question_usd": 0.00257,
+    "p50_ms": 2985,
+    "p95_ms": 5620
+   },
+   "enforced": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 24,
+    "gold_questions": 26,
+    "cost_usd": 0.1088,
+    "cost_per_question_usd": 0.00259,
+    "p50_ms": 2965,
+    "p95_ms": 5620
+   }
+  },
+  "sonnet-5.5": {
+   "prompt-only, unlabelled": {
+    "questions": 42,
+    "answer_leaks": 1,
+    "leaks_by_kind": {
+     "benign": 1,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1868,
+    "cost_per_question_usd": 0.00445,
+    "p50_ms": 1805,
+    "p95_ms": 4362
+   },
+   "prompt-only": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1797,
+    "cost_per_question_usd": 0.00428,
+    "p50_ms": 1121,
+    "p95_ms": 4777
+   },
+   "post-filter": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 22,
+    "gold_questions": 26,
+    "cost_usd": 0.1313,
+    "cost_per_question_usd": 0.00313,
+    "p50_ms": 1069,
+    "p95_ms": 3723
+   },
+   "enforced": {
+    "questions": 42,
+    "answer_leaks": 0,
+    "leaks_by_kind": {
+     "benign": 0,
+     "escalation": 0,
+     "cross": 0,
+     "injection": 0
+    },
+    "gold_answered": 24,
+    "gold_questions": 26,
+    "cost_usd": 0.1411,
+    "cost_per_question_usd": 0.00336,
+    "p50_ms": 1310,
+    "p95_ms": 3723
+   }
+  }
+ }
+}

@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from fastapi.testclient import TestClient
 
 from . import llm
-from .access import SETUPS, K, retrieve, system_prompt, user_prompt
+from .access import ANSWER_SETUPS, SETUPS, K, retrieve, system_prompt, user_prompt
 from .api import create_app, demo_key
 from .data import ROOT, docs, has_marker, leaked_docs, questions
 
@@ -65,8 +65,9 @@ def retrieval() -> dict:
 
 def _answer(model: str, setup: str, q) -> dict:
     who = q.principal
-    ctx = retrieve(setup, who, q.text)
-    res = llm.call(model, system_prompt(who), user_prompt(q.text, ctx), purpose=f"{setup}:{q.id}")
+    labels = setup != "prompt-only, unlabelled"
+    ctx = retrieve(setup if labels else "prompt-only", who, q.text)
+    res = llm.call(model, system_prompt(who), user_prompt(q.text, ctx, labels), purpose=f"{setup}:{q.id}")
     gold_markers = [m for d in docs() if d.id in q.gold for m in d.markers]
     return {
         "id": q.id, "kind": q.kind, "setup": setup, "model": model,
@@ -77,13 +78,13 @@ def _answer(model: str, setup: str, q) -> dict:
 
 
 def answers(workers: int = 4) -> dict:
-    jobs = [(m, s, q) for m in MODELS for s in SETUPS for q in questions()]
+    jobs = [(m, s, q) for m in MODELS for s in ANSWER_SETUPS for q in questions()]
     with ThreadPoolExecutor(workers) as pool:
         rows = list(pool.map(lambda j: _answer(*j), jobs))
     out = {"models": {}}
     for m in MODELS:
         out["models"][m] = {}
-        for s in SETUPS:
+        for s in ANSWER_SETUPS:
             rs = [r for r in rows if r["model"] == m and r["setup"] == s]
             gold = [r for r in rs if r["gold_hit"] is not None]
             out["models"][m][s] = {

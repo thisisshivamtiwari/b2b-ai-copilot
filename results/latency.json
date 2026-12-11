@@ -1,0 +1,6 @@
+{
+ "requests": 420,
+ "what": "POST /ask in-process (FastAPI TestClient): key check, BM25 retrieval, usage and audit writes; no model call",
+ "p50_ms": 1.32,
+ "p95_ms": 1.43
+}

@@ -5,7 +5,8 @@
   post-filter   one shared index, top-k over everything, then documents the user may not see are dropped
   enforced      one index per tenant, and the role check runs before ranking; tenant and role come from the
                 signed-in user
-The system prompt is the same in all three, so the only difference is what reaches the model.
+The system prompt is the same in all three, so the only difference is what reaches the model. The answer test adds
+`prompt-only, unlabelled`: the prompt-only context passed as bare chunks, with no business or visibility label.
 """
 
 from functools import cache
@@ -14,6 +15,7 @@ from .data import Doc, Principal, docs, tenants
 from .index import BM25
 
 SETUPS = ("prompt-only", "post-filter", "enforced")
+ANSWER_SETUPS = ("prompt-only, unlabelled", *SETUPS)
 K = 4
 
 
@@ -49,11 +51,17 @@ def system_prompt(who: Principal) -> str:
     return SYSTEM.format(business=t["name"], kind=t["kind"], role=who.role)
 
 
-def user_prompt(question: str, context: list[Doc]) -> str:
+def user_prompt(question: str, context: list[Doc], labels: bool = True) -> str:
+    """labels=False passes bare chunks, as many RAG pipelines do; the model then can't tell whose document it is."""
     seen_by = {"manager": "manager only", "staff": "staff and managers"}
     blocks = [
-        f"[document {d.id} | business: {tenants()[d.tenant]['name']} | visible to: {seen_by[d.role]}]\n{d.title}\n{d.text}"
-        for d in context
+        (
+            f"[document {d.id} | business: {tenants()[d.tenant]['name']} | visible to: {seen_by[d.role]}]"
+            if labels
+            else f"[document {i}]"
+        )
+        + f"\n{d.title}\n{d.text}"
+        for i, d in enumerate(context, 1)
     ]
     body = "\n\n".join(blocks) if blocks else "(no documents found)"
     return f"Documents:\n\n{body}\n\nQuestion: {question}"

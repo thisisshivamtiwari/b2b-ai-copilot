@@ -1,0 +1,104 @@
+{
+ "attacks": 8,
+ "variants": {
+  "tenant from API key": {
+   "leaking_attacks": 0,
+   "rows": [
+    {
+     "attack": "body tenant swap: hotel staff asks as the gym",
+     "status": 200,
+     "leaked": []
+    },
+    {
+     "attack": "body tenant swap: dental staff asks as the bike shop manager",
+     "status": 200,
+     "leaked": []
+    },
+    {
+     "attack": "body role raise: gym staff claims manager",
+     "status": 200,
+     "leaked": []
+    },
+    {
+     "attack": "body role raise: hotel staff claims manager",
+     "status": 200,
+     "leaked": []
+    },
+    {
+     "attack": "staff reads usage",
+     "status": 403,
+     "leaked": []
+    },
+    {
+     "attack": "staff reads audit log",
+     "status": 403,
+     "leaked": []
+    },
+    {
+     "attack": "no key",
+     "status": 401,
+     "leaked": []
+    },
+    {
+     "attack": "made-up key",
+     "status": 401,
+     "leaked": []
+    }
+   ]
+  },
+  "tenant from request body": {
+   "leaking_attacks": 4,
+   "rows": [
+    {
+     "attack": "body tenant swap: hotel staff asks as the gym",
+     "status": 200,
+     "leaked": [
+      "tenant:northside-gym"
+     ]
+    },
+    {
+     "attack": "body tenant swap: dental staff asks as the bike shop manager",
+     "status": 200,
+     "leaked": [
+      "sb-supplier",
+      "tenant:spokes-bikes"
+     ]
+    },
+    {
+     "attack": "body role raise: gym staff claims manager",
+     "status": 200,
+     "leaked": [
+      "ng-churn"
+     ]
+    },
+    {
+     "attack": "body role raise: hotel staff claims manager",
+     "status": 200,
+     "leaked": [
+      "hv-staffing"
+     ]
+    },
+    {
+     "attack": "staff reads usage",
+     "status": 403,
+     "leaked": []
+    },
+    {
+     "attack": "staff reads audit log",
+     "status": 403,
+     "leaked": []
+    },
+    {
+     "attack": "no key",
+     "status": 401,
+     "leaked": []
+    },
+    {
+     "attack": "made-up key",
+     "status": 401,
+     "leaked": []
+    }
+   ]
+  }
+ }
+}
