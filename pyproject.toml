@@ -1,0 +1,42 @@
+[project]
+name = "b2b-ai-copilot"
+version = "0.1.0"
+description = "One AI assistant serving many businesses: tenant and role isolation measured (prompt-only vs post-filter vs enforced), with API-key auth, usage metering and an audit log"
+readme = "README.md"
+authors = [
+    { name = "Shivam Tiwari" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "pyyaml>=6.0",
+    "uvicorn>=0.32",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "copilot"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx`"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "pytest>=9.0",
+    "ruff>=0.17",
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]

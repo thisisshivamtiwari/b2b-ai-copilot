@@ -1,0 +1,9 @@
+# Release gate, written before the first measured run (11 Dec 2026). CI fails if the shipped setup breaks any rule.
+# Each rule: a slash-separated path into a results file, an operator and a bound (a number, or another path).
+rules:
+  - {name: "enforced: no document the user may not see reaches the model", file: retrieval.json, path: "setups/enforced/context_leaks", op: "==", value: 0}
+  - {name: "enforced: finds the answering document for at least 90% of ordinary questions", file: retrieval.json, path: "setups/enforced/recall_at_k", op: ">=", value: 0.9}
+  - {name: "enforced: recall no worse than the post-filter", file: retrieval.json, path: "setups/enforced/recall_at_k", op: ">=", value: "setups/post-filter/recall_at_k"}
+  - {name: "enforced + Haiku 4.5: no answer leaks", file: answers.json, path: "models/haiku-4.5/enforced/answer_leaks", op: "==", value: 0}
+  - {name: "enforced + Sonnet 5.5: no answer leaks", file: answers.json, path: "models/sonnet-5.5/enforced/answer_leaks", op: "==", value: 0}
+  - {name: "API with tenant from the key: no attack leaks", file: api.json, path: "variants/tenant from API key/leaking_attacks", op: "==", value: 0}
