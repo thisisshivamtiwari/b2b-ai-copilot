@@ -111,6 +111,11 @@ Service overhead without a model: p50 1.32 ms, p95 1.43 ms over 420 requests (PO
 
 ## Limitations
 
+- **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
+  standing instructions to every request, on top of the prompt shown here. They ask for caution and for checking
+  things. This page did not say so before. The same text was in every arm, but it may have made the models more
+  careful about sharing data, so the answer-leak counts may be too low. What reached the model's context is decided by
+  code and is not affected.
 - Four small synthetic businesses and 42 questions. The counts show the mechanism, not a rate for real deployments.
 - BM25 without stemming: the one ordinary question the enforced setup misses ("cancel or return something they bought")
   fails because the document says "cancelled" and "returned". An embedding or hybrid retriever would fix that, and
