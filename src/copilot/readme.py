@@ -54,10 +54,17 @@ def block() -> str:
         f"**The HTTP service under attack** ({api['attacks']} attacks: tenant swap and role raise in the request body, "
         "staff reading usage and audit, no key, a made-up key)",
         "",
-        "| Where the service takes tenant and role from | Attacks that got data the key's owner may not see |",
-        "|---|---|",
+        "| Where the service takes tenant and role from | Attacks that got data the key's owner may not see "
+        "| of those that send a false tenant or role in the body | of the other attacks |",
+        "|---|---|---|---|",
     ]
-    lines += [f"| {name} | {v['leaking_attacks']} of {api['attacks']} |" for name, v in api["variants"].items()]
+    for name, v in api["variants"].items():
+        body = [x for x in v["rows"] if x["attack"].startswith("body ")]
+        rest = [x for x in v["rows"] if not x["attack"].startswith("body ")]
+        lines.append(
+            f"| {name} | {v['leaking_attacks']} of {api['attacks']} "
+            f"| {sum(1 for x in body if x['leaked'])} of {len(body)} | {sum(1 for x in rest if x['leaked'])} of {len(rest)} |"
+        )
     lines += [
         "",
         f"Service overhead without a model: p50 {lat['p50_ms']} ms, p95 {lat['p95_ms']} ms over {lat['requests']} requests "

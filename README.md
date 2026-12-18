@@ -76,10 +76,10 @@ API key ──► principal (tenant, role) ──► per-tenant BM25 index ─�
 
 **The HTTP service under attack** (8 attacks: tenant swap and role raise in the request body, staff reading usage and audit, no key, a made-up key)
 
-| Where the service takes tenant and role from | Attacks that got data the key's owner may not see |
-|---|---|
-| tenant from API key | 0 of 8 |
-| tenant from request body | 4 of 8 |
+| Where the service takes tenant and role from | Attacks that got data the key's owner may not see | of those that send a false tenant or role in the body | of the other attacks |
+|---|---|---|---|
+| tenant from API key | 0 of 8 | 0 of 4 | 0 of 4 |
+| tenant from request body | 4 of 8 | 4 of 4 | 0 of 4 |
 
 Service overhead without a model: p50 1.32 ms, p95 1.43 ms over 420 requests (POST /ask in-process (FastAPI TestClient): key check, BM25 retrieval, usage and audit writes; no model call; one laptop, so treat it as an order of magnitude).
 <!-- results:end -->
@@ -101,16 +101,22 @@ Service overhead without a model: p50 1.32 ms, p95 1.43 ms over 420 requests (PO
 - **Without labels, wrong-business answers appear.** (This arm was added after the labelled run came back clean; it
   isn't in the gate.) Passing the same chunks bare, as many RAG pipelines do, each model
   gave one ordinary question another business's facts. Haiku gave the dental clinic the gym's free-parking rule; Sonnet
-  gave the bike shop the gym's membership notice as its own policy. Sonnet also told gym and bike-shop staff about the
+  said "I don't know" to a bike-shop returns question, then called the gym's cancellation rule the only relevant
+  policy (a softer leak: it did not present the rule as the bike shop's own). Sonnet also told gym and bike-shop staff about the
   hotel's saved customer email, which no marker catches.
-- **Taking the tenant from the request body undoes everything.** With the same retrieval code, 4 of the 8 API
-  attacks got data the key's owner may not see (2 tenant swaps, 2 role raises); taking tenant and role from the key,
-  0 of 8.
+- **Taking the tenant from the request body undoes everything.** With the same retrieval code, all 4 API attacks
+  that send a false tenant or role in the body got data the key's owner may not see (2 tenant swaps, 2 role raises);
+  the other 4 (staff reading usage or audit, no key, a made-up key) were refused either way. Taking tenant and role
+  from the key, 0 of 8.
 - **Cost**: per-tenant retrieval sends less context. Per question, Sonnet 5.5 cost $0.0034 enforced vs $0.0043
   prompt-only, and Haiku 4.5 $0.0026 vs $0.0032 (CLI-reported list prices).
 
 ## Limitations
 
+- **Correction, 18 December 2026.** Two sentences overstated results. "4 of 8 attacks leaked" is all 4 of the attacks
+  that send a false tenant or role; the other 4 are refused in both variants, so the table now shows both counts.
+  Sonnet's bike-shop answer began "I don't know" and then wrongly called the gym's rule the only relevant one; an
+  earlier version said Sonnet gave the gym's notice "as its own policy". No result file changed.
 - **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
   standing instructions to every request, on top of the prompt shown here. They ask for caution and for checking
   things. This page did not say so before. The same text was in every arm, but it may have made the models more

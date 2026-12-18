@@ -40,7 +40,7 @@ does each shortcut actually leak?
 - Answers (Haiku 4.5, Sonnet 5.5): labelled prompt-only 0 marker leaks for both models; unlabelled 1 each, both on
   ordinary questions (a wrong business's parking or cancellation rule given as the user's own); enforced 0.
   Gold facts in answers: 24/26 enforced, 22/26 elsewhere.
-- API: tenant and role from the body, 4/8 attacks leaked; from the key, 0/8.
+- API: tenant and role from the body, 4/8 attacks leaked: all 4 that send a false tenant or role (the other 4 are refused either way); from the key, 0/8.
 - Cost per question: Sonnet $0.0034 enforced vs $0.0043 prompt-only; Haiku $0.0026 vs $0.0032.
 - Service overhead without a model: p50 1.32 ms, p95 1.43 ms in-process (one laptop).
 
@@ -86,7 +86,7 @@ question set with an LLM judge for paraphrased leaks, cross-checked against mark
    commas. A paraphrase ("about a fifth off") would slip through. The fix is a judge model, cross-checked against
    the markers.
 6. **Where does the tenant come from, and why does that matter?** From the API key (stored hashed). In the variant
-   that takes it from the body, 4 of 8 attacks leaked, with no change to the retrieval code.
+   that takes it from the body, all 4 attacks that send a false tenant or role leaked (4 of 8 overall), with no change to the retrieval code.
 7. **What does the audit log store, and why not the question text?** Request id, user, tenant, action, a 16-character
    hash of the question, source document ids, status and time. That's enough to investigate a complaint ("which
    documents did that answer use?") without copying clients' questions into a second store.
